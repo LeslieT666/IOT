@@ -1,0 +1,19 @@
+# ESP-IDF generated build trees and IDE metadata
+/build/
+esp/**/build/
+esp/**/.vscode/ipch/
+
+# Firmware, link artifacts, and host-built test binaries
+*.bin
+*.elf
+*.map
+*.a
+*.o
+*.obj
+*.exe
+
+# Local archives and captures
+*.zip
+*.jpg
+*.jpeg
+*.png

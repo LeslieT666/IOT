@@ -1,0 +1,9 @@
+idf_component_register(
+    SRCS
+        "atk_test.c"
+        "wifi.c"
+        "output/app_httpd.c"
+    INCLUDE_DIRS
+        "."
+        "output"
+)
