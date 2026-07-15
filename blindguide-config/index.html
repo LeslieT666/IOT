@@ -22,19 +22,19 @@
         <div class="brand-block">
           <p class="kicker">BlindGuide Control</p>
           <h1>智能导盲设备配置中心</h1>
-          <p class="lead">连接设备热点后，集中调整网络、避障阈值、提醒方式、大模型辅助和安全策略。</p>
+          <p class="lead">直连设备后，实时查看当前固件已启用的避障、姿态安全、人体存在、气体监测与语音唤醒功能。</p>
           <div class="hero-stats" aria-label="核心状态摘要">
             <div>
-              <span>配置通道</span>
-              <strong>本地直连</strong>
+              <span>数据通道</span>
+              <strong>/sensors</strong>
             </div>
             <div>
-              <span>响应模式</span>
-              <strong>实时预览</strong>
+              <span>语音唤醒</span>
+              <strong>Hi Lexin</strong>
             </div>
             <div>
-              <span>安全策略</span>
-              <strong>跌倒检测</strong>
+              <span>安全联动</span>
+              <strong>避障 · 姿态 · 气体</strong>
             </div>
           </div>
         </div>
@@ -59,9 +59,9 @@
                 <path class="guidance-route-progress" d="M78 146 C130 176 190 178 226 133 S282 74 332 84"></path>
               </svg>
               <span class="route-arrow"></span>
-              <span class="scene-label scan-label">环境扫描中</span>
-              <span class="scene-label obstacle-label">前方障碍 80 cm</span>
-              <span class="scene-label safe-label">建议向右绕行</span>
+              <span class="scene-label scan-label" id="sceneScanLabel">等待设备数据</span>
+              <span class="scene-label obstacle-label" id="sceneObstacleLabel">最近障碍 --</span>
+              <span class="scene-label safe-label" id="sceneSafeLabel">三路超声波避障</span>
             </div>
           </div>
         </div>
@@ -78,28 +78,29 @@
           </div>
           <div class="status-carousel" id="statusCarousel" aria-label="设备状态滚动显示" tabindex="0">
             <div class="status-track">
-            <article class="status-item metric-battery" id="batteryStatusItem" aria-label="电池电量">
+            <article class="status-item metric-obstacle" id="obstacleStatusItem" aria-label="最近障碍">
               <div class="status-copy">
-                <span class="status-label">电池电量</span>
-                <strong id="batteryValue">76%</strong>
-                <em>绿色能量储备</em>
+                <span class="status-label">最近障碍</span>
+                <strong id="obstacleValue">等待数据</strong>
+                <em id="obstacleMeta">三路超声波</em>
               </div>
-              <div class="status-visual battery-visual" aria-hidden="true">
-                <span class="charge-orbit"></span>
-                <span class="charge-spark spark-a"></span>
-                <span class="charge-spark spark-b"></span>
-                <div class="battery-shell">
-                  <div class="battery-fill" id="batteryFill"></div>
-                  <span class="battery-wave wave-a"></span>
-                  <span class="battery-wave wave-b"></span>
-                  <span class="battery-bubble bubble-a"></span>
-                  <span class="battery-bubble bubble-b"></span>
-                  <span class="battery-bubble bubble-c"></span>
-                </div>
-                <span class="battery-terminal"></span>
-                <span class="charge-rail rail-a"></span>
-                <span class="charge-rail rail-b"></span>
-                <span class="charge-rail rail-c"></span>
+              <div class="status-visual route-visual obstacle-visual" aria-hidden="true">
+                <span class="route-map"></span>
+                <span class="nav-scan-field"></span>
+                <span class="route-compass"></span>
+                <svg class="nav-route-svg" viewBox="0 0 320 108" focusable="false">
+                  <path class="nav-route-shadow" d="M34 76 C82 20 126 34 156 58 S226 92 286 28"></path>
+                  <path class="nav-route-path" d="M34 76 C82 20 126 34 156 58 S226 92 286 28"></path>
+                  <path class="nav-route-progress" d="M34 76 C82 20 126 34 156 58 S226 92 286 28"></path>
+                </svg>
+                <span class="nav-arrow"></span>
+                <span class="nav-position start-point"></span>
+                <span class="nav-position mid-point"></span>
+                <span class="nav-position target-point"></span>
+                <span class="nav-beacon beacon-a"></span>
+                <span class="nav-beacon beacon-b"></span>
+                <span class="nav-lane lane-a"></span>
+                <span class="nav-lane lane-b"></span>
               </div>
             </article>
             <article class="status-item metric-wifi" id="wifiStatusItem" aria-label="Wi-Fi 状态">
@@ -122,76 +123,56 @@
                 <span class="signal-meter meter-c"></span>
               </div>
             </article>
-            <article class="status-item metric-mode" id="modeStatusItem" aria-label="当前模式">
+            <article class="status-item metric-mode" id="safetyStatusItem" aria-label="安全告警">
               <div class="status-copy">
-                <span class="status-label">当前模式</span>
-                <strong id="workModeStatus">室外模式</strong>
-                <em>导航策略</em>
+                <span class="status-label">安全告警</span>
+                <strong id="safetyValue">等待数据</strong>
+                <em id="safetyMeta">避障与姿态联动</em>
               </div>
-              <div class="status-visual route-visual" aria-hidden="true">
-                <span class="route-map"></span>
-                <span class="nav-scan-field"></span>
-                <span class="route-compass"></span>
-                <svg class="nav-route-svg" viewBox="0 0 320 108" focusable="false">
-                  <path class="nav-route-shadow" d="M34 76 C82 20 126 34 156 58 S226 92 286 28"></path>
-                  <path class="nav-route-path" d="M34 76 C82 20 126 34 156 58 S226 92 286 28"></path>
-                  <path class="nav-route-progress" d="M34 76 C82 20 126 34 156 58 S226 92 286 28"></path>
-                </svg>
-                <span class="nav-arrow"></span>
-                <span class="nav-position start-point"></span>
-                <span class="nav-position mid-point"></span>
-                <span class="nav-position target-point"></span>
-                <span class="nav-beacon beacon-a"></span>
-                <span class="nav-beacon beacon-b"></span>
-                <span class="nav-lane lane-a"></span>
-                <span class="nav-lane lane-b"></span>
+              <div class="status-visual safety-visual" aria-hidden="true">
+                <span class="safety-grid"></span>
+                <span class="safety-ring safety-outer"></span>
+                <span class="safety-ring safety-inner"></span>
+                <span class="safety-shield"></span>
+                <span class="safety-alert-dot dot-one"></span>
+                <span class="safety-alert-dot dot-two"></span>
+                <span class="safety-wave wave-one"></span>
+                <span class="safety-wave wave-two"></span>
               </div>
             </article>
-            <article class="status-item metric-llm" id="llmStatusItem" aria-label="大模型状态">
+            <article class="status-item metric-gas" id="gasStatusItem" aria-label="气体监测">
               <div class="status-copy">
-                <span class="status-label">大模型状态</span>
-                <strong><i class="status-dot normal" id="llmDot"></i><span id="llmStatus">在线</span></strong>
-                <em>语义识别</em>
+                <span class="status-label">气体监测</span>
+                <strong><i class="status-dot normal" id="gasDot"></i><span id="gasValue">等待数据</span></strong>
+                <em id="gasMeta">MQ-2</em>
               </div>
-              <div class="status-visual neural-visual" aria-hidden="true">
-                <span class="llm-scan"></span>
-                <div class="llm-token-rail">
-                  <span class="llm-token token-a">VIS</span>
-                  <span class="llm-token token-b">DEP</span>
-                  <span class="llm-token token-c">NAV</span>
-                  <span class="llm-token token-d">OUT</span>
-                </div>
-                <div class="llm-attention">
-                  <span class="attention-cell hot"></span>
-                  <span class="attention-cell"></span>
-                  <span class="attention-cell mid"></span>
-                  <span class="attention-cell"></span>
-                  <span class="attention-cell hot"></span>
-                  <span class="attention-cell"></span>
-                  <span class="attention-cell mid"></span>
-                  <span class="attention-cell"></span>
-                  <span class="attention-cell hot"></span>
-                </div>
-                <span class="llm-flow flow-a"></span>
-                <span class="llm-flow flow-b"></span>
-                <div class="llm-core">
-                  <span class="core-ring ring-inner"></span>
-                  <span class="core-ring ring-outer"></span>
-                  <span class="core-orb"></span>
-                </div>
-                <div class="llm-logits">
-                  <span class="logit-bar bar-a"></span>
-                  <span class="logit-bar bar-b"></span>
-                  <span class="logit-bar bar-c"></span>
-                  <span class="logit-bar bar-d"></span>
-                </div>
+              <div class="status-visual gas-visual" aria-hidden="true">
+                <span class="gas-grid"></span>
+                <span class="gas-contour contour-one"></span>
+                <span class="gas-contour contour-two"></span>
+                <span class="gas-contour contour-three"></span>
+                <span class="gas-stream stream-one"></span>
+                <span class="gas-stream stream-two"></span>
+                <span class="gas-stream stream-three"></span>
+                <span class="gas-chamber">
+                  <span class="gas-chamber-cap"></span>
+                  <span class="gas-lens"></span>
+                  <span class="gas-scan-line"></span>
+                  <span class="gas-signal signal-one"></span>
+                  <span class="gas-signal signal-two"></span>
+                </span>
+                <span class="gas-particle particle-one"></span>
+                <span class="gas-particle particle-two"></span>
+                <span class="gas-particle particle-three"></span>
+                <span class="gas-particle particle-four"></span>
+                <span class="gas-meter"><i></i><i></i><i></i><i></i></span>
               </div>
             </article>
-            <article class="status-item metric-sensor" id="sensorStatusItem" aria-label="传感器状态">
+            <article class="status-item metric-sensor" id="presenceStatusItem" aria-label="人体感应">
               <div class="status-copy">
-                <span class="status-label">传感器状态</span>
-                <strong><i class="status-dot normal" id="sensorDot"></i><span id="sensorStatus">正常</span></strong>
-                <em>避障探测</em>
+                <span class="status-label">人体感应</span>
+                <strong><i class="status-dot normal" id="presenceDot"></i><span id="presenceValue">等待数据</span></strong>
+                <em id="presenceMeta">HLK-LD2410C</em>
               </div>
               <div class="status-visual radar-visual" aria-hidden="true">
                 <span class="radar-pulse pulse-a"></span>
@@ -209,11 +190,11 @@
             </div>
           </div>
           <div class="status-pager" aria-label="状态轮播位置">
-            <button class="status-page-dot active" type="button" data-status-slide="0" aria-label="查看电池电量"></button>
+            <button class="status-page-dot active" type="button" data-status-slide="0" aria-label="查看最近障碍"></button>
             <button class="status-page-dot" type="button" data-status-slide="1" aria-label="查看 Wi-Fi 状态"></button>
-            <button class="status-page-dot" type="button" data-status-slide="2" aria-label="查看当前模式"></button>
-            <button class="status-page-dot" type="button" data-status-slide="3" aria-label="查看大模型状态"></button>
-            <button class="status-page-dot" type="button" data-status-slide="4" aria-label="查看传感器状态"></button>
+            <button class="status-page-dot" type="button" data-status-slide="2" aria-label="查看安全告警"></button>
+            <button class="status-page-dot" type="button" data-status-slide="3" aria-label="查看气体监测"></button>
+            <button class="status-page-dot" type="button" data-status-slide="4" aria-label="查看人体感应"></button>
           </div>
         </section>
 
@@ -222,21 +203,27 @@
             <div class="section-heading">
               <div>
                 <p class="section-kicker">Network</p>
-                <h2 id="networkTitle">网络设置</h2>
+                <h2 id="networkTitle">设备连接</h2>
               </div>
             </div>
             <div class="field-grid">
               <label class="field">
-                <span>Wi-Fi 名称</span>
-                <input id="wifi_ssid" name="wifi_ssid" type="text" autocomplete="off" placeholder="请输入设备要连接的 Wi-Fi" required>
+                <span>音频板地址</span>
+                <input id="audioDeviceAddress" type="url" inputmode="url" placeholder="http://192.168.137.105" autocomplete="url">
               </label>
               <label class="field">
-                <span>Wi-Fi 密码</span>
-                <div class="password-row">
-                  <input id="wifi_password" name="wifi_password" type="password" autocomplete="new-password" placeholder="仅本次提交，不写入页面代码">
-                  <button type="button" class="inline-button" data-toggle-password="wifi_password">显示</button>
-                </div>
+                <span>摄像头地址</span>
+                <input id="cameraDeviceAddress" type="url" inputmode="url" placeholder="http://192.168.137.106" autocomplete="url">
               </label>
+              <label class="field">
+                <span>固件网络状态</span>
+                <input id="networkDetail" type="text" value="等待连接" readonly>
+              </label>
+            </div>
+            <div class="connection-actions">
+              <button class="secondary-button" type="button" id="saveDeviceConfigBtn">保存地址</button>
+              <button class="secondary-button" type="button" id="testAudioConnectionBtn">测试音频板</button>
+              <button class="secondary-button" type="button" id="testCameraConnectionBtn">测试摄像头</button>
             </div>
           </section>
 
@@ -244,34 +231,29 @@
             <div class="section-heading">
               <div>
                 <p class="section-kicker">Guidance</p>
-                <h2 id="guideTitle">导盲参数</h2>
+                <h2 id="guideTitle">实时避障</h2>
               </div>
             </div>
             <div class="field-grid">
               <label class="field">
-                <span>前方报警距离 <em>cm</em></span>
-                <input id="front_warn_distance" name="front_warn_distance" type="number" min="20" max="300" step="1" required>
+                <span>前方距离 <em>cm</em></span>
+                <input id="centerDistance" type="text" value="--" readonly>
               </label>
               <label class="field">
-                <span>左侧报警距离 <em>cm</em></span>
-                <input id="left_warn_distance" name="left_warn_distance" type="number" min="20" max="300" step="1" required>
+                <span>左侧距离 <em>cm</em></span>
+                <input id="leftDistance" type="text" value="--" readonly>
               </label>
               <label class="field">
-                <span>右侧报警距离 <em>cm</em></span>
-                <input id="right_warn_distance" name="right_warn_distance" type="number" min="20" max="300" step="1" required>
+                <span>右侧距离 <em>cm</em></span>
+                <input id="rightDistance" type="text" value="--" readonly>
               </label>
               <label class="field">
-                <span>紧急报警距离 <em>cm</em></span>
-                <input id="danger_distance" name="danger_distance" type="number" min="10" max="150" step="1" required>
+                <span>当前告警</span>
+                <input id="obstacleLevel" type="text" value="等待数据" readonly>
               </label>
               <label class="field wide-field">
-                <span>工作模式</span>
-                <select id="work_mode" name="work_mode">
-                  <option value="indoor">室内模式</option>
-                  <option value="outdoor">室外模式</option>
-                  <option value="campus">校园模式</option>
-                  <option value="night">夜间模式</option>
-                </select>
+                <span>固件报警阈值</span>
+                <input type="text" value="远 150 cm · 中 80 cm · 近 40 cm · 紧急 25 cm" readonly>
               </label>
             </div>
           </section>
@@ -280,38 +262,21 @@
             <div class="section-heading">
               <div>
                 <p class="section-kicker">Feedback</p>
-                <h2 id="alertTitle">提醒方式</h2>
+                <h2 id="alertTitle">提醒输出</h2>
               </div>
             </div>
-            <div class="switch-grid">
-              <label class="switch-field">
-                <input id="voice_enabled" name="voice_enabled" type="checkbox">
-                <span class="switch-ui"></span>
-                <span>语音播报</span>
-              </label>
-              <label class="switch-field">
-                <input id="vibration_enabled" name="vibration_enabled" type="checkbox">
-                <span class="switch-ui"></span>
-                <span>震动提醒</span>
-              </label>
-              <label class="switch-field">
-                <input id="buzzer_enabled" name="buzzer_enabled" type="checkbox">
-                <span class="switch-ui"></span>
-                <span>蜂鸣器提醒</span>
-              </label>
-            </div>
-            <div class="field-grid compact-grid">
+            <div class="field-grid">
               <label class="field">
-                <span>震动强度</span>
-                <select id="vibration_level" name="vibration_level">
-                  <option value="low">低</option>
-                  <option value="medium">中</option>
-                  <option value="high">高</option>
-                </select>
+                <span>震动模块</span>
+                <input id="vibrationState" type="text" value="等待数据" readonly>
               </label>
-              <label class="field range-field">
-                <span>语音音量 <output id="volumeOutput">70</output></span>
-                <input id="volume" name="volume" type="range" min="0" max="100" step="1">
+              <label class="field">
+                <span>蜂鸣器</span>
+                <input id="buzzerState" type="text" value="等待数据" readonly>
+              </label>
+              <label class="field wide-field">
+                <span>扬声器能力</span>
+                <input type="text" value="支持 16 kHz、单声道 PCM16 WAV 播放" readonly>
               </label>
             </div>
           </section>
@@ -319,38 +284,22 @@
           <section class="config-card panel-llm" aria-labelledby="llmTitle">
             <div class="section-heading">
               <div>
-                <p class="section-kicker">Assistant</p>
-                <h2 id="llmTitle">大模型设置</h2>
+                <p class="section-kicker">Voice</p>
+                <h2 id="llmTitle">语音唤醒与录音</h2>
               </div>
-            </div>
-            <div class="switch-grid single-switch">
-              <label class="switch-field">
-                <input id="llm_enabled" name="llm_enabled" type="checkbox">
-                <span class="switch-ui"></span>
-                <span>启用大模型辅助决策</span>
-              </label>
             </div>
             <div class="field-grid">
               <label class="field">
-                <span>大模型服务商</span>
-                <select id="llm_provider" name="llm_provider">
-                  <option value="deepseek">DeepSeek</option>
-                  <option value="qwen">通义千问</option>
-                  <option value="xunfei">讯飞星火</option>
-                  <option value="ernie">文心一言</option>
-                  <option value="custom">自定义</option>
-                </select>
+                <span>离线唤醒词</span>
+                <input type="text" value="Hi Lexin" readonly>
               </label>
               <label class="field">
-                <span>API 地址</span>
-                <input id="llm_api_url" name="llm_api_url" type="url" inputmode="url" placeholder="https://api.example.com">
+                <span>指令录音</span>
+                <input type="text" value="最长 5 秒 · 16 kHz · 单声道" readonly>
               </label>
               <label class="field wide-field">
-                <span>API Key</span>
-                <div class="password-row">
-                  <input id="llm_api_key" name="llm_api_key" type="password" autocomplete="off" placeholder="请输入服务商密钥">
-                  <button type="button" class="inline-button" data-toggle-password="llm_api_key">显示</button>
-                </div>
+                <span>获取方式</span>
+                <input type="text" value="唤醒并说话后，可下载设备暂存的最新语音指令" readonly>
               </label>
             </div>
           </section>
@@ -359,64 +308,77 @@
             <div class="section-heading">
               <div>
                 <p class="section-kicker">Safety</p>
-                <h2 id="safetyTitle">安全设置</h2>
+                <h2 id="safetyTitle">安全监测</h2>
               </div>
-            </div>
-            <div class="switch-grid single-switch">
-              <label class="switch-field">
-                <input id="fall_detect_enabled" name="fall_detect_enabled" type="checkbox">
-                <span class="switch-ui"></span>
-                <span>跌倒检测</span>
-              </label>
             </div>
             <div class="field-grid">
               <label class="field">
-                <span>紧急联系人电话</span>
-                <input id="emergency_phone" name="emergency_phone" type="tel" inputmode="tel" placeholder="13800000000">
+                <span>姿态安全</span>
+                <input id="imuSafetyState" type="text" value="等待数据" readonly>
               </label>
               <label class="field">
-                <span>低电量提醒阈值 <em>%</em></span>
-                <input id="low_battery_threshold" name="low_battery_threshold" type="number" min="5" max="50" step="1" required>
+                <span>人体存在</span>
+                <input id="presenceState" type="text" value="等待数据" readonly>
+              </label>
+              <label class="field">
+                <span>气体状态</span>
+                <input id="gasState" type="text" value="等待数据" readonly>
+              </label>
+              <label class="field">
+                <span>姿态角</span>
+                <input id="imuAngle" type="text" value="--" readonly>
+              </label>
+              <label class="field wide-field">
+                <span>姿态告警阈值</span>
+                <input type="text" value="倾斜 ≥ 55° 持续 3 秒；恢复 ≤ 35° 持续 2 秒" readonly>
+              </label>
+              <label class="field wide-field">
+                <span>气体告警阈值</span>
+                <input type="text" value="相对基线 ≥ 130% 提醒；≥ 180% 高风险" readonly>
               </label>
             </div>
           </section>
 
           <section class="action-panel" aria-labelledby="actionTitle">
             <div class="action-intro">
-              <p class="section-kicker">Actions</p>
-              <h2 id="actionTitle">设备操作</h2>
-              <p class="action-summary">提交配置、验证提醒方式，或管理设备运行状态。</p>
+              <p class="section-kicker">Device Services</p>
+              <h2 id="actionTitle">设备服务</h2>
+              <p class="action-summary">面向当前 ESP 固件的三项可用服务：实时传感器读取、语音指令获取和原生调试入口。</p>
             </div>
-            <div class="action-workspace">
-              <section class="action-group action-group-save" aria-labelledby="saveActionTitle">
-                <div class="action-group-heading">
-                  <h3 id="saveActionTitle">配置提交</h3>
-                  <p>保存当前表单内容，恢复默认前会再次确认。</p>
+            <div class="service-grid">
+              <section class="service-card service-card-live" aria-labelledby="liveServiceTitle">
+                <div class="service-card-icon service-icon-pulse" aria-hidden="true"><span></span></div>
+                <div class="service-card-heading">
+                  <p>Live sensors</p>
+                  <h3 id="liveServiceTitle">实时传感器</h3>
                 </div>
-                <div class="action-button-row">
-                  <button class="primary-button" type="submit">保存配置</button>
-                  <button class="secondary-button" type="button" id="resetBtn">恢复默认</button>
-                </div>
+                <p>刷新超声波、IMU、人体存在、MQ-2、震动和蜂鸣器的当前状态。</p>
+                <button class="primary-button" type="button" id="refreshNowBtn">刷新实时数据</button>
               </section>
 
-              <section class="action-group action-group-test" aria-labelledby="testActionTitle">
-                <div class="action-group-heading">
-                  <h3 id="testActionTitle">反馈测试</h3>
-                  <p>单独验证设备提示，不会修改当前配置。</p>
+              <section class="service-card service-card-voice" aria-labelledby="voiceServiceTitle">
+                <div class="service-card-icon service-icon-wave" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="service-card-heading">
+                  <p>Voice command</p>
+                  <h3 id="voiceServiceTitle">语音指令</h3>
                 </div>
-                <div class="action-test-grid">
-                  <button class="test-button" type="button" data-test-action="vibration">测试震动</button>
-                  <button class="test-button" type="button" data-test-action="buzzer">测试蜂鸣器</button>
-                  <button class="test-button" type="button" data-test-action="voice">测试语音</button>
-                </div>
+                <p>唤醒后获取设备暂存的最新 WAV 指令。成功下载后，设备会清空该缓存。</p>
+                <button class="test-button" type="button" id="downloadCommandBtn">下载最新指令</button>
               </section>
 
-              <section class="action-group action-group-reboot" aria-labelledby="rebootActionTitle">
-                <div class="action-group-heading">
-                  <h3 id="rebootActionTitle">设备重启</h3>
-                  <p>部分设置需重启后生效，连接会短暂中断。</p>
+              <section class="service-card service-card-native" aria-labelledby="nativeServiceTitle">
+                <div class="service-card-native-copy">
+                  <div class="service-card-icon service-icon-link" aria-hidden="true"><span></span></div>
+                  <div class="service-card-heading">
+                    <p>Native endpoints</p>
+                    <h3 id="nativeServiceTitle">设备原生入口</h3>
+                  </div>
+                  <p>用于查看 ESP 内置服务页或核对原始传感器 JSON，方便现场调试。</p>
                 </div>
-                <button class="danger-button" type="button" id="rebootBtn">重启设备</button>
+                <div class="service-link-row">
+                  <a class="secondary-button" id="devicePageLink" href="#" target="_blank" rel="noopener">设备页面</a>
+                  <a class="secondary-button" id="sensorJsonLink" href="#" target="_blank" rel="noopener">原始 JSON</a>
+                </div>
               </section>
             </div>
           </section>
@@ -441,24 +403,24 @@
         </div>
         <div class="status-panel-list">
           <article class="status-detail-item">
-            <span>电池电量</span>
-            <strong id="detailBatteryValue">76%</strong>
+            <span>最近障碍</span>
+            <strong id="detailObstacleValue">等待数据</strong>
           </article>
           <article class="status-detail-item">
             <span>Wi-Fi 状态</span>
             <strong><i class="status-dot normal" id="detailWifiDot"></i><span id="detailWifiStatus">已连接</span></strong>
           </article>
           <article class="status-detail-item">
-            <span>当前模式</span>
-            <strong id="detailWorkModeStatus">室外模式</strong>
+            <span>安全告警</span>
+            <strong id="detailSafetyValue">等待数据</strong>
           </article>
           <article class="status-detail-item">
-            <span>大模型状态</span>
-            <strong><i class="status-dot normal" id="detailLlmDot"></i><span id="detailLlmStatus">在线</span></strong>
+            <span>气体监测</span>
+            <strong><i class="status-dot normal" id="detailGasDot"></i><span id="detailGasStatus">等待数据</span></strong>
           </article>
           <article class="status-detail-item">
-            <span>传感器状态</span>
-            <strong><i class="status-dot normal" id="detailSensorDot"></i><span id="detailSensorStatus">正常</span></strong>
+            <span>人体感应</span>
+            <strong><i class="status-dot normal" id="detailPresenceDot"></i><span id="detailPresenceStatus">等待数据</span></strong>
           </article>
         </div>
       </section>

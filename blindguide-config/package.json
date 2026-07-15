@@ -1,0 +1,10 @@
+{
+  "name": "blindguide-config",
+  "private": true,
+  "version": "1.0.0",
+  "description": "BlindGuide configuration page and local ESP device simulator",
+  "scripts": {
+    "mock": "node mock-device-server.js",
+    "test": "node --test mock-device-server.test.js"
+  }
+}

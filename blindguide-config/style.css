@@ -1236,6 +1236,26 @@ main {
   background: var(--ok);
 }
 
+.metric-obstacle {
+  background:
+    radial-gradient(circle at 84% 34%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 34%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-solid) 90%, transparent), color-mix(in srgb, var(--panel-soft) 76%, transparent));
+}
+
+.metric-obstacle strong {
+  color: var(--accent-strong);
+}
+
+.metric-obstacle::after {
+  background: var(--accent);
+}
+
+.metric-gas {
+  background:
+    radial-gradient(circle at 82% 40%, color-mix(in srgb, var(--danger) 14%, transparent), transparent 35%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-solid) 90%, transparent), color-mix(in srgb, var(--panel-soft) 76%, transparent));
+}
+
 .status-item.state-error::after {
   background: var(--danger);
 }
@@ -1264,7 +1284,9 @@ main {
 .status-item.state-error .signal-visual,
 .status-item.state-error .route-visual,
 .status-item.state-error .neural-visual,
-.status-item.state-error .radar-visual {
+.status-item.state-error .radar-visual,
+.status-item.state-error .safety-visual,
+.status-item.state-error .gas-visual {
   border-color: color-mix(in srgb, var(--danger) 32%, transparent);
 }
 
@@ -1280,8 +1302,22 @@ main {
 
 .status-item.state-error .sensor-arc,
 .status-item.state-error .radar-pulse,
-.status-item.state-error .core-ring {
+.status-item.state-error .core-ring,
+.status-item.state-error .safety-ring,
+.status-item.state-error .gas-contour,
+.status-item.state-error .gas-stream,
+.status-item.state-error .gas-chamber {
   border-color: color-mix(in srgb, var(--danger) 42%, transparent);
+}
+
+.status-item.state-error .safety-shield,
+.status-item.state-error .safety-alert-dot,
+.status-item.state-error .gas-lens,
+.status-item.state-error .gas-particle,
+.status-item.state-error .gas-signal,
+.status-item.state-error .gas-meter i {
+  background: var(--danger);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--danger) 34%, transparent);
 }
 
 .status-item.state-unknown::after {
@@ -1315,8 +1351,22 @@ main {
 
 .status-item.state-unknown .sensor-arc,
 .status-item.state-unknown .radar-pulse,
-.status-item.state-unknown .core-ring {
+.status-item.state-unknown .core-ring,
+.status-item.state-unknown .safety-ring,
+.status-item.state-unknown .gas-contour,
+.status-item.state-unknown .gas-stream,
+.status-item.state-unknown .gas-chamber {
   border-color: color-mix(in srgb, var(--unknown) 42%, transparent);
+}
+
+.status-item.state-unknown .safety-shield,
+.status-item.state-unknown .safety-alert-dot,
+.status-item.state-unknown .gas-lens,
+.status-item.state-unknown .gas-particle,
+.status-item.state-unknown .gas-signal,
+.status-item.state-unknown .gas-meter i {
+  background: var(--unknown);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--unknown) 30%, transparent);
 }
 
 .status-visual {
@@ -1474,7 +1524,9 @@ main {
 .signal-visual,
 .neural-visual,
 .radar-visual,
-.route-visual {
+.route-visual,
+.safety-visual,
+.gas-visual {
   border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   border-radius: 18px;
   background:
@@ -1485,7 +1537,9 @@ main {
 .signal-visual::before,
 .neural-visual::before,
 .radar-visual::before,
-.route-visual::before {
+.route-visual::before,
+.safety-visual::before,
+.gas-visual::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1494,6 +1548,343 @@ main {
   transform: translateX(-60%);
   animation: panelSheen 4.4s ease-in-out infinite;
 }
+
+.safety-visual {
+  background:
+    radial-gradient(circle at 50% 54%, color-mix(in srgb, var(--danger) 16%, transparent), transparent 45%),
+    color-mix(in srgb, var(--panel-solid) 38%, transparent);
+}
+
+.safety-grid {
+  position: absolute;
+  inset: 12px 16px;
+  border-radius: 14px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 0 62%, transparent 90%);
+  opacity: 0.64;
+}
+
+.safety-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.safety-outer {
+  width: 88px;
+  height: 88px;
+  border-style: dashed;
+  animation: safetyOrbit 7s linear infinite;
+}
+
+.safety-inner {
+  width: 60px;
+  height: 60px;
+  border-color: color-mix(in srgb, var(--danger) 42%, transparent);
+  animation: safetyPulse 2.8s ease-in-out infinite;
+}
+
+.safety-shield {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 44px;
+  border: 2px solid color-mix(in srgb, var(--accent) 82%, var(--panel-solid));
+  border-radius: 14px 14px 18px 18px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  clip-path: polygon(50% 0, 94% 15%, 84% 72%, 50% 100%, 16% 72%, 6% 15%);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.safety-shield::before,
+.safety-shield::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.safety-shield::before {
+  top: 10px;
+  width: 4px;
+  height: 15px;
+}
+
+.safety-shield::after {
+  bottom: 8px;
+  width: 4px;
+  height: 4px;
+}
+
+.safety-alert-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--danger);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--danger) 44%, transparent);
+  animation: safetyDot 2.4s ease-in-out infinite;
+}
+
+.dot-one {
+  left: 29%;
+  top: 27%;
+}
+
+.dot-two {
+  right: 27%;
+  bottom: 23%;
+  animation-delay: 780ms;
+}
+
+.safety-wave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 74px;
+  height: 74px;
+  border: 1px solid color-mix(in srgb, var(--danger) 36%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.62);
+  animation: safetyWave 3.2s ease-out infinite;
+}
+
+.wave-two {
+  animation-delay: 1.5s;
+}
+
+.gas-visual {
+  background:
+    radial-gradient(circle at 56% 54%, color-mix(in srgb, var(--danger) 18%, transparent), transparent 34%),
+    radial-gradient(circle at 24% 30%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 28%),
+    color-mix(in srgb, var(--panel-solid) 38%, transparent);
+}
+
+.gas-grid {
+  position: absolute;
+  inset: 10px 14px;
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px),
+    radial-gradient(circle at 54% 58%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 32%);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  mask-image: radial-gradient(ellipse at 52% 54%, #000 0 64%, transparent 92%);
+  opacity: 0.62;
+  animation: gasGridShift 8s linear infinite;
+}
+
+.gas-contour {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+  animation: gasContour 4.8s ease-out infinite;
+}
+
+.contour-one {
+  width: 56px;
+  height: 56px;
+}
+
+.contour-two {
+  width: 82px;
+  height: 82px;
+  animation-delay: 1.55s;
+}
+
+.contour-three {
+  width: 108px;
+  height: 108px;
+  animation-delay: 3.1s;
+}
+
+.gas-stream {
+  position: absolute;
+  left: 17px;
+  width: 86px;
+  height: 22px;
+  border-top: 2px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  transform-origin: left center;
+  animation: gasStream 3.8s ease-in-out infinite;
+}
+
+.stream-one {
+  top: 25px;
+  transform: rotate(-12deg);
+}
+
+.stream-two {
+  top: 48px;
+  width: 100px;
+  animation-delay: 1.12s;
+  transform: rotate(7deg);
+}
+
+.stream-three {
+  top: 70px;
+  width: 72px;
+  animation-delay: 2.24s;
+  transform: rotate(-5deg);
+}
+
+.gas-chamber {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 60px;
+  height: 68px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 18px 18px 13px 13px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--panel-solid) 88%, transparent), color-mix(in srgb, var(--accent) 9%, transparent));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--panel-solid) 66%, transparent),
+    0 14px 28px color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: translateX(-50%);
+}
+
+.gas-chamber-cap {
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 30px;
+  height: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
+  border-radius: 9px 9px 3px 3px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--panel-solid));
+  transform: translateX(-50%);
+}
+
+.gas-lens {
+  position: absolute;
+  left: 50%;
+  top: 17px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid color-mix(in srgb, var(--ok) 78%, var(--panel-solid));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.86), transparent 22%),
+    var(--ok);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--ok) 42%, transparent);
+  transform: translateX(-50%);
+  animation: gasLens 2.5s ease-in-out infinite;
+}
+
+.gas-scan-line {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 12px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.7;
+  animation: gasScan 2.8s ease-in-out infinite;
+}
+
+.gas-signal {
+  position: absolute;
+  bottom: 10px;
+  width: 4px;
+  height: var(--signal-height);
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.74;
+  transform-origin: bottom;
+  animation: gasSignal 1.9s ease-in-out infinite;
+}
+
+.signal-one {
+  left: 16px;
+  --signal-height: 11px;
+}
+
+.signal-two {
+  right: 16px;
+  --signal-height: 18px;
+  animation-delay: 310ms;
+}
+
+.gas-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 36%, transparent);
+  opacity: 0;
+  animation: gasParticleDrift 3.9s ease-in-out infinite;
+}
+
+.particle-one {
+  left: 22%;
+  bottom: 31px;
+  --drift-x: 22px;
+}
+
+.particle-two {
+  right: 20%;
+  bottom: 25px;
+  --drift-x: -20px;
+  animation-delay: 720ms;
+}
+
+.particle-three {
+  left: 42%;
+  bottom: 15px;
+  --drift-x: 16px;
+  animation-delay: 1.44s;
+}
+
+.particle-four {
+  right: 34%;
+  bottom: 42px;
+  --drift-x: -14px;
+  animation-delay: 2.16s;
+}
+
+.gas-meter {
+  position: absolute;
+  right: 16px;
+  bottom: 17px;
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 32px;
+}
+
+.gas-meter i {
+  display: block;
+  width: 4px;
+  height: var(--meter-height);
+  border-radius: 999px 999px 3px 3px;
+  background: color-mix(in srgb, var(--accent) 74%, var(--panel-solid));
+  opacity: 0.58;
+  transform-origin: bottom;
+  animation: gasMeter 2.3s ease-in-out infinite;
+}
+
+.gas-meter i:nth-child(1) { --meter-height: 9px; }
+.gas-meter i:nth-child(2) { --meter-height: 16px; animation-delay: 180ms; }
+.gas-meter i:nth-child(3) { --meter-height: 25px; animation-delay: 360ms; }
+.gas-meter i:nth-child(4) { --meter-height: 20px; animation-delay: 540ms; }
 
 .signal-mast {
   position: absolute;
@@ -2307,6 +2698,17 @@ main {
   gap: 10px;
 }
 
+.connection-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.connection-actions .secondary-button {
+  width: 100%;
+}
+
 .compact-grid {
   margin-top: 13px;
 }
@@ -2505,10 +2907,192 @@ input[type="range"] {
 }
 
 .action-summary {
-  max-width: 29ch;
+  max-width: 58ch;
   margin: 8px 0 0;
   color: var(--muted);
   line-height: 1.65;
+}
+
+.service-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.service-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: start;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--panel-solid) 84%, transparent);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.service-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+}
+
+.service-card-heading {
+  min-width: 0;
+}
+
+.service-card-heading p {
+  margin: 0 0 2px;
+  color: var(--accent-strong);
+  font-size: 0.68rem;
+  font-weight: 820;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.service-card-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.04rem;
+  letter-spacing: -0.02em;
+}
+
+.service-card > p,
+.service-card-native-copy > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.service-card > button {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+
+.service-card-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.service-icon-pulse::before,
+.service-icon-pulse::after,
+.service-icon-pulse span {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.service-icon-pulse::before {
+  width: 26px;
+  height: 26px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  animation: servicePulseRing 2.8s ease-out infinite;
+}
+
+.service-icon-pulse::after {
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+
+.service-icon-pulse span {
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  animation: servicePulseRing 2.8s ease-out infinite 920ms;
+}
+
+.service-icon-wave {
+  align-items: end;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(3, 5px);
+  gap: 4px;
+  padding: 10px;
+}
+
+.service-icon-wave span {
+  display: block;
+  width: 5px;
+  height: var(--wave-height);
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 26%, transparent);
+  animation: serviceWaveBar 1.4s ease-in-out infinite;
+}
+
+.service-icon-wave span:nth-child(1) {
+  --wave-height: 12px;
+}
+
+.service-icon-wave span:nth-child(2) {
+  --wave-height: 23px;
+  animation-delay: 160ms;
+}
+
+.service-icon-wave span:nth-child(3) {
+  --wave-height: 16px;
+  animation-delay: 320ms;
+}
+
+.service-icon-link span,
+.service-icon-link::before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 9px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  transform: rotate(-38deg);
+}
+
+.service-icon-link span {
+  left: 9px;
+  top: 18px;
+}
+
+.service-icon-link::before {
+  right: 9px;
+  top: 12px;
+}
+
+.service-card-native {
+  background:
+    linear-gradient(118deg, color-mix(in srgb, var(--panel-solid) 94%, transparent), color-mix(in srgb, var(--accent) 7%, var(--panel-soft)));
+}
+
+.service-card-native-copy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 14px;
+  min-width: 0;
+}
+
+.service-link-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.service-link-row .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .action-workspace {
@@ -2568,6 +3152,15 @@ input[type="range"] {
   width: 100%;
   min-height: 48px;
   padding: 0 14px;
+}
+
+/* The device service actions are links, but retain the existing button layout. */
+.action-button-row a.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
 }
 
 .primary-button {
@@ -3564,6 +4157,182 @@ button:disabled {
   }
 }
 
+@keyframes safetyOrbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes safetyPulse {
+  0%,
+  100% {
+    opacity: 0.46;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes safetyDot {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.76);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes safetyWave {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.64);
+  }
+  34% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.28);
+  }
+}
+
+@keyframes gasGridShift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 32px 16px, 16px 32px, 0 0;
+  }
+}
+
+@keyframes gasContour {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  34% {
+    opacity: 0.58;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+}
+
+@keyframes gasStream {
+  0%,
+  100% {
+    opacity: 0;
+    margin-left: -10px;
+  }
+  40% {
+    opacity: 0.78;
+  }
+  72% {
+    opacity: 0.2;
+    margin-left: 22px;
+  }
+}
+
+@keyframes gasLens {
+  0%,
+  100% {
+    box-shadow: 0 0 14px color-mix(in srgb, var(--ok) 32%, transparent);
+    transform: translateX(-50%) scale(0.9);
+  }
+  50% {
+    box-shadow: 0 0 28px color-mix(in srgb, var(--ok) 58%, transparent);
+    transform: translateX(-50%) scale(1.12);
+  }
+}
+
+@keyframes gasScan {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  24% {
+    opacity: 0.8;
+  }
+  68% {
+    opacity: 0.5;
+    transform: translateY(42px);
+  }
+}
+
+@keyframes gasSignal {
+  0%,
+  100% {
+    opacity: 0.36;
+    transform: scaleY(0.58);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.12);
+  }
+}
+
+@keyframes gasParticleDrift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) scale(0.68);
+  }
+  34% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift-x), -42px) scale(1.1);
+  }
+}
+
+@keyframes gasMeter {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(0.56);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scaleY(1.08);
+  }
+}
+
+@keyframes servicePulseRing {
+  0% {
+    opacity: 0.12;
+    transform: translate(-50%, -50%) scale(0.68);
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+}
+
+@keyframes serviceWaveBar {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scaleY(0.58);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.08);
+  }
+}
+
 @keyframes gridFloat {
   from {
     background-position: 0 0;
@@ -3605,6 +4374,10 @@ button:disabled {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .connection-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .wide-field {
     grid-column: 1 / -1;
   }
@@ -3618,8 +4391,18 @@ button:disabled {
   }
 
   .action-panel {
-    grid-template-columns: minmax(230px, 0.55fr) 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-card-native {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(212px, 0.62fr);
+    align-items: center;
   }
 
   .action-button-row {
@@ -3676,6 +4459,14 @@ button:disabled {
   .action-panel {
     grid-column: span 7;
   }
+
+  .service-card {
+    min-height: 224px;
+  }
+
+  .service-card-native {
+    min-height: auto;
+  }
 }
 
 @media (max-width: 480px) {
@@ -3694,6 +4485,10 @@ button:disabled {
   .topbar {
     padding: 20px;
     border-radius: 22px;
+  }
+
+  .service-link-row {
+    grid-template-columns: 1fr;
   }
 
   .topbar-controls {
